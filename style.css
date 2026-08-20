@@ -1,0 +1,502 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #e4e4e7;
+    
+    /* Configuração do fundo em grade com a logo */
+    background-color: #000000; 
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.98), rgba(0, 0, 0, 0.98)), /* Filtro escuro (96% de opacidade) */
+        url('logo.png'); /* Puxa a sua logo */
+    background-repeat: repeat; /* Faz a logo se repetir em grade */
+    background-size: 180px; /* Tamanho da logo no fundo (pode aumentar ou diminuir) */
+    background-attachment: fixed; /* Deixa o fundo parado enquanto a página rola (efeito premium) */
+}
+
+.logo {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.logo img {
+    width: 220px;
+    transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.02); /* Efeito sutil na logo também */
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px 40px 20px;
+}
+
+section {
+    background-color: #27272a; /* Fundo do painel um pouco mais claro que a página */
+    padding: 40px 30px;
+    border-radius: 16px; /* Cantos bem arredondados e modernos */
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.3); /* Sombra difusa e elegante */
+    max-width: 950px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+h2 {
+    margin-top: 0;
+    text-align: center;
+    color: #fafafa;
+    font-size: 28px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #3f3f46; /* Uma linha divisória super discreta abaixo do título */
+    padding-bottom: 15px;
+}
+
+h3 {
+    color: #e4e4e7;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px; /* Mais espaço para as fotos "respirarem" */
+}
+
+li {
+    margin: 10px;
+}
+
+a {
+    text-decoration: none;
+    color: #d4d4d8; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+a img {
+    width: 220px; 
+    height: 160px; 
+    object-fit: cover;
+    border-radius: 12px; /* Deixa as fotos mais arredondadas e amigáveis */
+    box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+a span {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+small {
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    color: #4ade80; /* Um verde mais pastel e moderno para as datas */
+    margin-bottom: 6px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+a:hover {
+    color: #25D366; /* Texto das fotos acompanha o verde do WhatsApp ao passar o mouse */
+}
+
+a:hover img {
+    transform: translateY(-6px) scale(1.02); /* A foto dá um salto suave */
+    box-shadow: 0 12px 28px rgba(0,0,0,0.6); 
+    opacity: 1; 
+}
+
+/* Estilo do Botão do WhatsApp - Formato Moderno */
+.btn-whatsapp {
+    display: inline-block;
+    background-color: #25D366; /* Verde Oficial do WhatsApp */
+    color: #ffffff !important;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 16px 32px;
+    border-radius: 50px; /* Formato de pílula arredondada (altamente clicável) */
+    margin: 20px 0 35px 0;
+    box-shadow: 0px 6px 20px rgba(37, 211, 102, 0.3); /* Sombra verde suave no fundo */
+    transition: all 0.3s ease;
+}
+
+.btn-whatsapp:hover {
+    background-color: #128C7E; /* Verde mais escuro do WhatsApp ao passar o mouse */
+    transform: translateY(-3px) scale(1.05); /* Botão levanta e cresce levemente */
+    box-shadow: 0px 8px 25px rgba(37, 211, 102, 0.5); /* Sombra brilha mais */
+}
+
+
+/* Organização da Área de Contato */
+.contato-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px; /* Reduzimos o espaço de 50px para 20px para aproximar do título */
+}
+.texto-chamada {
+    color: #e4e4e7;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.telefone-texto {
+    color: #a1a1aa; /* Cinza claro, não rouba a atenção do botão */
+    font-size: 15px;
+    margin-top: -15px; /* Puxa o texto um pouco para perto do botão */
+}
+
+.telefone-texto strong {
+    color: #4ade80; /* Deixa o número num tom de verde que combina com o tema */
+    font-weight: 600;
+}
+
+/* Ajuste do Título dos Álbuns */
+.titulo-albuns {
+    margin-top: 0;
+    text-align: center;
+    color: #fafafa;
+    font-size: 26px;
+    margin-bottom: 20px; /* Reduzimos o espaço entre o título e os álbuns */
+    padding-bottom: 0; /* Removemos o preenchimento que afastava os elementos */
+    border-bottom: none; /* Remove a linha branca/cinza debaixo do texto */
+}
+
+
+/* =========================================
+   BOTÃO DE ALTERNAR TEMA (SOL/LUA)
+   ========================================= */
+.btn-tema {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #27272a;
+    color: #fff;
+    border: 1px solid #3f3f46;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.btn-tema:hover {
+    transform: scale(1.05);
+}
+
+/* =========================================
+   REGRAS DO MODO CLARO (LIGHT MODE)
+   ========================================= */
+body.light-mode {
+    background-color: #f4f4f5; /* Fundo cinza bem clarinho */
+    color: #18181b; /* Texto principal escuro */
+    background-image: 
+        linear-gradient(rgba(244, 244, 245, 0.94), rgba(244, 244, 245, 0.94)),
+        url('logo.png'); /* A logo no fundo ficará bem sutil, dando um visual limpo */
+}
+
+/* Inverte a cor da logo principal (O CSS transforma o branco em preto/grafite escuro) */
+body.light-mode .logo img {
+    filter: invert(1); /* Transforma o fundo preto em branco e a logo em preta */
+    mix-blend-mode: multiply; /* Faz todo o fundo branco da imagem desaparecer! */
+}
+/* Ajusta o fundo e a sombra do painel central */
+body.light-mode section {
+    background-color: #ffffff;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.08); /* Sombra bem leve e clara */
+}
+
+/* Ajusta a cor dos títulos, textos e links para escuro */
+body.light-mode h2, 
+body.light-mode h3, 
+body.light-mode .texto-chamada,
+body.light-mode a {
+    color: #27272a;
+}
+
+/* Ajusta a cor do texto do telefone para cinza */
+body.light-mode .telefone-texto {
+    color: #71717a;
+}
+
+/* O texto passa a ficar verde ao passar o mouse, igual no modo escuro */
+body.light-mode a:hover {
+    color: #25D366;
+}
+
+/* Inverte as cores do botão de tema quando o modo claro está ativo */
+body.light-mode .btn-tema {
+    background-color: #ffffff;
+    color: #18181b;
+    border: 1px solid #d4d4d8;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* =========================================
+   ESTILOS DA PÁGINA DE GALERIA E CARRINHO
+   ========================================= */
+
+/* Título de cada Comitiva gerado pelo Python */
+.titulo-comitiva {
+    color: #4ade80; /* Verde combinando com as datas do seu site */
+    font-size: 22px;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    text-align: left;
+    width: 100%;
+    border-bottom: 1px solid #3f3f46;
+    padding-bottom: 5px;
+}
+
+/* Grid que organiza as fotos lado a lado */
+.galeria-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.cartao-foto-galeria {
+    background-color: #3f3f46;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+    width: 260px;
+}
+
+.cartao-foto-galeria:hover {
+    transform: translateY(-5px);
+}
+
+/* A foto em si - Mostra inteira sem cortar */
+.cartao-foto-galeria img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain; /* Mostra a foto completa */
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: block;
+    cursor: pointer; /* Mostra que é clicável */
+    background-color: #18181b; /* Fundo escuro para preencher espaço vazio se a foto for vertical */
+}
+
+/* Botão de Adicionar ao Carrinho debaixo da foto */
+.add-carrinho {
+    background-color: #27272a;
+    color: #e4e4e7;
+    border: 1px solid #4ade80;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.add-carrinho:hover {
+    background-color: #4ade80;
+    color: #18181b;
+}
+
+/* =========================================
+   BOTÃO FLUTUANTE DO CARRINHO (WHATSAPP)
+   ========================================= */
+.carrinho-flutuante {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25D366; /* Verde do WhatsApp */
+    color: #ffffff !important;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0px 6px 20px rgba(37, 211, 102, 0.4);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    z-index: 9999;
+    font-size: 16px;
+    display: none; /* Fica escondido até o cliente adicionar uma foto */
+}
+
+.carrinho-flutuante:hover {
+    transform: scale(1.05);
+    background-color: #128C7E;
+}
+
+/* =========================================
+   AJUSTES PARA O MODO CLARO (LIGHT MODE)
+   ========================================= */
+body.light-mode .titulo-comitiva {
+    color: #128C7E; /* Verde mais escuro para leitura no fundo claro */
+    border-bottom: 1px solid #d4d4d8;
+}
+
+
+/* =========================================
+   ESTILO DA TELA CHEIA (LIGHTBOX)
+   ========================================= */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 80vh;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+.lightbox-fechar {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+
+
+body.light-mode .cartao-foto-galeria {
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+body.light-mode .add-carrinho {
+    background-color: #f4f4f5;
+    color: #18181b;
+    border: 1px solid #128C7E;
+}
+
+body.light-mode .add-carrinho:hover {
+    background-color: #128C7E;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   ESTILOS DO MODAL DO CARRINHO
+   ========================================= */
+.modal-carrinho {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-carrinho-conteudo {
+    background-color: #27272a;
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    color: #e4e4e7;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+body.light-mode .modal-carrinho-conteudo {
+    background-color: #ffffff;
+    color: #18181b;
+}
+
+.modal-fechar {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #a1a1aa;
+}
+
+.item-carrinho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #3f3f46;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+body.light-mode .item-carrinho {
+    background-color: #f4f4f5;
+}
+
+.btn-remover-item {
+    background-color: #ef4444;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-remover-item:hover {
+    background-color: #dc2626;
+}
+
+.btn-finalizar-modal {
+    display: block;
+    width: 100%;
+    background-color: #25D366;
+    color: #fff;
+    text-align: center;
+    padding: 14px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+}
+
+.btn-finalizar-modal:hover {
+    background-color: #128C7E;
+}
+
+
+

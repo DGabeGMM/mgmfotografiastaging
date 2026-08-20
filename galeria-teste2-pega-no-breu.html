@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pega no breu - teste2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="btn-tema" class="btn-tema">☀️ Modo Claro</button>
+    <div class="logo">
+        <a href="index.html">
+            <img src="logo.png" alt="Logo MGM FOTOGRAFIA">
+        </a>
+    </div>
+    <main>
+        <section>
+            <h2>teste2 - Pega no breu</h2>
+            <a href="galeria-teste2.html" style="font-weight: bold; margin-bottom: 20px; display: inline-block;">⬅️ Voltar para as Comitivas</a>
+            
+            <div class='galeria-grid'>
+                
+                <div class='cartao-foto-galeria'>
+                    <img src='https://pub-6932f4cb000e492484a9df2a109e575a.r2.dev/teste2/Pega no breu/preview5.JPG' loading='lazy' alt='preview5.JPG' onclick='abrirLightbox(this.src)'>
+                    <button class='add-carrinho' data-id='preview5.JPG'>
+                        🛒 Adicionar
+                    </button>
+                </div>
+                
+                <div class='cartao-foto-galeria'>
+                    <img src='https://pub-6932f4cb000e492484a9df2a109e575a.r2.dev/teste2/Pega no breu/preview6.jpg' loading='lazy' alt='preview6.jpg' onclick='abrirLightbox(this.src)'>
+                    <button class='add-carrinho' data-id='preview6.jpg'>
+                        🛒 Adicionar
+                    </button>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+    
+    <!-- MODAL DO CARRINHO -->
+    <div id="modal-carrinho" class="modal-carrinho">
+        <div class="modal-carrinho-conteudo">
+            <span class="modal-fechar" onclick="fecharCarrinho()">&times;</span>
+            <h3 style="margin-top:0;">Seu Carrinho</h3>
+            <div id="lista-itens-carrinho"></div>
+            <a id="link-whatsapp-modal" class="btn-finalizar-modal" href="#" target="_blank" style="display:none;">🛍️ Enviar Pedido no WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- TELA CHEIA (LIGHTBOX) -->
+    <div id="modal-lightbox" class="lightbox" onclick="fecharLightbox()">
+        <span class="lightbox-fechar">&times;</span>
+        <img id="img-ampliada" src="">
+    </div>
+
+    <a id="btn-finalizar" class="carrinho-flutuante" href="javascript:void(0)" onclick="abrirCarrinho()">
+        🛍️ Ver Carrinho (<span id="contador-carrinho">0</span>)
+    </a>
+
+    <script>
+        let carrinho = JSON.parse(localStorage.getItem('carrinhoMGM')) || [];
+
+        function atualizarCarrinho() {
+            const contador = document.getElementById('contador-carrinho');
+            const listaItens = document.getElementById('lista-itens-carrinho');
+            const btnWhatsappModal = document.getElementById('link-whatsapp-modal');
+            const btnFlutuante = document.getElementById('btn-finalizar');
+            
+            contador.innerText = carrinho.length;
+            
+            if (carrinho.length > 0) {
+                btnFlutuante.style.display = 'block';
+                let htmlItens = '';
+                carrinho.forEach((foto, index) => {
+                    htmlItens += `
+                        <div class="item-carrinho">
+                            <span>${foto}</span>
+                            <button class="btn-remover-item" onclick="removerItem(${index})">Remover</button>
+                        </div>
+                    `;
+                });
+                listaItens.innerHTML = htmlItens;
+                
+                let mensagem = 'Olá, gostaria de comprar as seguintes fotos:%0A%0A' + carrinho.join(' - ');
+                btnWhatsappModal.href = 'https://wa.me/5567981730508?text=' + mensagem;
+                btnWhatsappModal.style.display = 'block';
+            } else {
+                btnFlutuante.style.display = 'none';
+                listaItens.innerHTML = '<p style="text-align:center; color:#a1a1aa;">Seu carrinho está vazio.</p>';
+                btnWhatsappModal.style.display = 'none';
+            }
+
+            // Atualiza o estado dos botões na tela
+            document.querySelectorAll('.add-carrinho').forEach(botao => {
+                let idFoto = botao.getAttribute('data-id');
+                if (carrinho.includes(idFoto)) {
+                    botao.innerText = '✅ Adicionada';
+                    botao.style.backgroundColor = '#128C7E';
+                } else {
+                    botao.innerText = '🛒 Adicionar';
+                    botao.style.backgroundColor = '';
+                }
+            });
+        }
+
+        function removerItem(index) {
+            carrinho.splice(index, 1);
+            localStorage.setItem('carrinhoMGM', JSON.stringify(carrinho));
+            atualizarCarrinho();
+        }
+
+        function abrirCarrinho() {
+            document.getElementById('modal-carrinho').style.display = 'flex';
+            atualizarCarrinho();
+        }
+
+        function fecharCarrinho() {
+            document.getElementById('modal-carrinho').style.display = 'none';
+        }
+
+        document.querySelectorAll('.add-carrinho').forEach(botao => {
+            botao.addEventListener('click', function() {
+                let idFoto = this.getAttribute('data-id');
+                if (!carrinho.includes(idFoto)) {
+                    carrinho.push(idFoto);
+                } else {
+                    carrinho = carrinho.filter(item => item !== idFoto);
+                }
+                localStorage.setItem('carrinhoMGM', JSON.stringify(carrinho));
+                atualizarCarrinho();
+            });
+        });
+
+        atualizarCarrinho();
+
+        function abrirLightbox(src) {
+            document.getElementById('img-ampliada').src = src;
+            document.getElementById('modal-lightbox').style.display = 'flex';
+        }
+        function fecharLightbox() {
+            document.getElementById('modal-lightbox').style.display = 'none';
+        }
+
+        const btnTema = document.getElementById('btn-tema');
+        btnTema.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            btnTema.textContent = document.body.classList.contains('light-mode') ? '🌙 Modo Escuro' : '☀️ Modo Claro';
+        });
+    </script>
+
+</body>
+</html>

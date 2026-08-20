@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGM FOTOGRAFIA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button id="btn-tema" class="btn-tema">☀️ Modo Claro</button>
+
+    <div class="logo">
+        <img src="logo.png" alt="Logo MGM FOTOGRAFIA">
+    </div>
+
+    <main>
+        <section>
+           
+            <!-- NOVA ÁREA DE CONTATO ORGANIZADA -->
+            <div class="contato-container">
+                <h3 class="texto-chamada">Para comprar as fotos sem marca d'água:</h3>
+                
+                <!-- Botão do WhatsApp -->
+             <!--   <a href="https://wa.me/5567981730508?text=Olá,%20gostaria%20de%20comprar%20fotos!" target="_blank" class="btn-whatsapp">
+                    Comprar fotos aqui
+                </a>
+                -->
+                <!-- Telefone com link clicável sem alterar a cor -->
+                <p class="telefone-texto">Entre em contato no: <strong><a href="tel:+5567981730508" style="color: inherit; text-decoration: none;">(67) 98173-0508</a></strong></p>
+            </div>
+
+            <!-- ÁREA DOS ÁLBUNS -->
+            <h2 class="titulo-albuns">Álbuns de Fotos</h2>
+            
+            <ul>
+                <!-- Links dos drives -->
+
+
+
+<li>
+    <small>31/05/2026</small>
+    <!-- Alteramos o href aqui em baixo -->
+    <a href="galeria-teste2.html">
+        <img src="https://aquitemplacas.s3.sa-east-1.amazonaws.com/produtos/36-atencao-area-de-teste.jpg">
+        <span>CAVALGADA TESTE</span>
+        <span>2026</span>
+    </a>
+</li>
+
+
+
+
+
+
+
+
+
+            </ul>
+       </section>
+    </main>
+
+<script>
+        const btnTema = document.getElementById('btn-tema');
+        const body = document.body;
+
+        btnTema.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                btnTema.textContent = '🌙 Modo Escuro';
+            } else {
+                btnTema.textContent = '☀️ Modo Claro';
+            }
+        });
+    </script>
+</body>
+</html>
