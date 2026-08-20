@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria - teste4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="btn-tema" class="btn-tema">☀️ Modo Claro</button>
+    <div class="logo">
+        <a href="index.html">
+            <img src="logo.png" alt="Logo MGM FOTOGRAFIA">
+        </a>
+    </div>
+    <main>
+        <section>
+            <h2>teste4</h2>
+            <a href="index.html" style="font-weight: bold; margin-bottom: 20px; display: inline-block;">⬅️ Voltar para os Álbuns</a>
+            <h3 style="text-align: center; margin-bottom: 20px;">Escolha a Comitiva:</h3>
+            
+            <ul>
+                
+        <li>
+            <a href="galeria-teste4-entre-amigos-figueirao.html">
+                <img src="https://pub-6932f4cb000e492484a9df2a109e575a.r2.dev/teste4/Entre amigos figueirao/preview1 - Copia (10) - Copia.JPG" alt="Entre amigos figueirao">
+                <span>ENTRE AMIGOS FIGUEIRAO</span>
+            </a>
+        </li>
+        
+        <li>
+            <a href="galeria-teste4-flor-da-mata.html">
+                <img src="https://pub-6932f4cb000e492484a9df2a109e575a.r2.dev/teste4/Flor da Mata/preview3.JPG" alt="Flor da Mata">
+                <span>FLOR DA MATA</span>
+            </a>
+        </li>
+        
+        <li>
+            <a href="galeria-teste4-pega-no-breu.html">
+                <img src="https://pub-6932f4cb000e492484a9df2a109e575a.r2.dev/teste4/Pega no breu/preview5.JPG" alt="Pega no breu">
+                <span>PEGA NO BREU</span>
+            </a>
+        </li>
+        
+            </ul>
+        </section>
+    </main>
+    
+    <!-- MODAL DO CARRINHO -->
+    <div id="modal-carrinho" class="modal-carrinho">
+        <div class="modal-carrinho-conteudo">
+            <span class="modal-fechar" onclick="fecharCarrinho()">&times;</span>
+            <h3 style="margin-top:0;">Seu Carrinho</h3>
+            <div id="lista-itens-carrinho"></div>
+            <a id="link-whatsapp-modal" class="btn-finalizar-modal" href="#" target="_blank" style="display:none;">🛍️ Enviar Pedido no WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- TELA CHEIA (LIGHTBOX COM CARROSSEL E BOTÃO DE ADICIONAR) -->
+    <div id="modal-lightbox" class="lightbox">
+        <span class="lightbox-fechar" onclick="fecharLightbox()">&times;</span>
+        <img id="img-ampliada" src="">
+        <div class="lightbox-info">
+            <div id="lightbox-nome-foto"></div>
+            <button id="lightbox-btn-add" class="btn-lightbox-add" onclick="toggleCarrinhoLightbox()">🛒 Adicionar ao Carrinho</button>
+            <div class="lightbox-controles">
+                <button class="lightbox-seta" onclick="mudarFoto(-1)">&#10094; Anterior</button>
+                <button class="lightbox-seta" onclick="mudarFoto(1)">Próxima &#10095;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÃO FLUTUANTE DO CARRINHO -->
+    <a id="btn-finalizar" class="carrinho-flutuante" href="javascript:void(0)" onclick="abrirCarrinho()">
+        🛍️ Finalizar Compra (<span id="contador-carrinho">0</span>)
+    </a>
+
+    <script>
+        let carrinho = JSON.parse(localStorage.getItem('carrinhoMGM')) || [];
+        let listaFotosPagina = [];
+        let listaNomesFotos = [];
+        let indiceAtual = 0;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const cards = document.querySelectorAll('.cartao-foto-galeria');
+            cards.forEach((card, index) => {
+                const img = card.querySelector('img');
+                const nomeId = card.querySelector('.nome-foto-id').innerText;
+                
+                listaFotosPagina.push(img.src);
+                listaNomesFotos.push(nomeId);
+                
+                img.addEventListener('click', () => abrirLightbox(index));
+            });
+        });
+
+        function atualizarCarrinho() {
+            const contador = document.getElementById('contador-carrinho');
+            const listaItens = document.getElementById('lista-itens-carrinho');
+            const btnWhatsappModal = document.getElementById('link-whatsapp-modal');
+            const btnFlutuante = document.getElementById('btn-finalizar');
+            
+            contador.innerText = carrinho.length;
+            
+            if (carrinho.length > 0) {
+                btnFlutuante.style.display = 'flex';
+                let htmlItens = '';
+                carrinho.forEach((foto, index) => {
+                    htmlItens += `
+                        <div class="item-carrinho">
+                            <span>${foto}</span>
+                            <button class="btn-remover-item" onclick="removerItem(${index})">Remover</button>
+                        </div>
+                    `;
+                });
+                listaItens.innerHTML = htmlItens;
+                
+                let mensagem = 'Olá, gostaria de comprar as seguintes fotos:%0A%0A' + carrinho.join(' - ');
+                btnWhatsappModal.href = 'https://wa.me/5567981730508?text=' + mensagem;
+                btnWhatsappModal.style.display = 'block';
+            } else {
+                btnFlutuante.style.display = 'none';
+                listaItens.innerHTML = '<p style="text-align:center; color:#a1a1aa;">Seu carrinho está vazio.</p>';
+                btnWhatsappModal.style.display = 'none';
+            }
+
+            document.querySelectorAll('.add-carrinho').forEach(botao => {
+                let idFoto = botao.getAttribute('data-id');
+                if (carrinho.includes(idFoto)) {
+                    botao.innerText = '✅ Adicionada';
+                    botao.style.backgroundColor = '#128C7E';
+                } else {
+                    botao.innerText = '🛒 Adicionar';
+                    botao.style.backgroundColor = '';
+                }
+            });
+
+            atualizarBotaoLightbox();
+        }
+
+        function removerItem(index) {
+            carrinho.splice(index, 1);
+            localStorage.setItem('carrinhoMGM', JSON.stringify(carrinho));
+            atualizarCarrinho();
+        }
+
+        function abrirCarrinho() {
+            document.getElementById('modal-carrinho').style.display = 'flex';
+            atualizarCarrinho();
+        }
+
+        function fecharCarrinho() {
+            document.getElementById('modal-carrinho').style.display = 'none';
+        }
+
+        document.querySelectorAll('.add-carrinho').forEach(botao => {
+            botao.addEventListener('click', function() {
+                let idFoto = this.getAttribute('data-id');
+                toggleFotoCarrinho(idFoto);
+            });
+        });
+
+        function toggleFotoCarrinho(idFoto) {
+            if (!carrinho.includes(idFoto)) {
+                carrinho.push(idFoto);
+            } else {
+                carrinho = carrinho.filter(item => item !== idFoto);
+            }
+            localStorage.setItem('carrinhoMGM', JSON.stringify(carrinho));
+            atualizarCarrinho();
+        }
+
+        function toggleCarrinhoLightbox() {
+            let fotoAtual = listaNomesFotos[indiceAtual];
+            toggleFotoCarrinho(fotoAtual);
+        }
+
+        function atualizarBotaoLightbox() {
+            const btnLightbox = document.getElementById('lightbox-btn-add');
+            if (!btnLightbox) return;
+            let fotoAtual = listaNomesFotos[indiceAtual];
+            if (carrinho.includes(fotoAtual)) {
+                btnLightbox.innerText = '✅ Adicionada no Carrinho';
+                btnLightbox.style.backgroundColor = '#128C7E';
+                btnLightbox.style.color = '#fff';
+            } else {
+                btnLightbox.innerText = '🛒 Adicionar ao Carrinho';
+                btnLightbox.style.backgroundColor = '#27272a';
+                btnLightbox.style.color = '#e4e4e7';
+            }
+        }
+
+        function abrirLightbox(index) {
+            indiceAtual = index;
+            document.getElementById('img-ampliada').src = listaFotosPagina[indiceAtual];
+            document.getElementById('lightbox-nome-foto').innerText = listaNomesFotos[indiceAtual];
+            atualizarBotaoLightbox();
+            document.getElementById('modal-lightbox').style.display = 'flex';
+        }
+
+        function fecharLightbox() {
+            document.getElementById('modal-lightbox').style.display = 'none';
+        }
+
+        function mudarFoto(direcao) {
+            indiceAtual += direcao;
+            if (indiceAtual < 0) {
+                indiceAtual = listaFotosPagina.length - 1;
+            } else if (indiceAtual >= listaFotosPagina.length) {
+                indiceAtual = 0;
+            }
+            document.getElementById('img-ampliada').src = listaFotosPagina[indiceAtual];
+            document.getElementById('lightbox-nome-foto').innerText = listaNomesFotos[indiceAtual];
+            atualizarBotaoLightbox();
+        }
+
+        let touchstartX = 0;
+        let touchendX = 0;
+        const lightboxElement = document.getElementById('modal-lightbox');
+        lightboxElement.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        });
+        lightboxElement.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            if (touchendX < touchstartX - 50) mudarFoto(1);
+            if (touchendX > touchstartX + 50) mudarFoto(-1);
+        });
+
+        const btnTema = document.getElementById('btn-tema');
+        btnTema.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            btnTema.textContent = document.body.classList.contains('light-mode') ? '🌙 Modo Escuro' : '☀️ Modo Claro';
+        });
+    </script>
+
+</body>
+</html>
